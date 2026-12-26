@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>一封写给你的信</title>
+<script>
+  /* 访问统计配置：token 填好后才会真正上传（见 track.js 顶部说明） */
+  window.__VISIT_CFG = { repo: 'nhp1001194/letter-visits', token: 'PASTE_TOKEN_HERE', page: 'letter' };
+</script>
+<script src="./track.js" defer></script>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { -webkit-text-size-adjust: 100%; }
@@ -293,6 +298,7 @@
 
   function fail() {
     attempts++;
+    if (window.__visit) window.__visit('unlock_fail', { attempt: attempts, tried: value() });
     msg.textContent = attempts >= 3 ? '密码不正确，请再想想' : '密码不正确';
     pins.forEach(function (p) { p.classList.add('err'); });
     setTimeout(function () {
@@ -302,6 +308,7 @@
   }
 
   function unlock() {
+    if (window.__visit) window.__visit('unlock', { tries: attempts + 1 });
     lock.classList.add('gone');
     letter.classList.add('show');
 
@@ -378,6 +385,7 @@
     musicBtn.addEventListener('click', function (e) {
       e.preventDefault();
       toggleMusic();
+      if (window.__visit) window.__visit('music', { action: bgm && bgm.paused ? 'pause' : 'play' });
     });
   }
 
